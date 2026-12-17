@@ -45,19 +45,38 @@ class LichNhan:
         """Huỷ lần xuất hiện đầu tiên của ma_don_giat, ghi ("huy", ma_don_giat, vi_tri), trả True.
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
-        vi_tri = self.ds_nhan.index(ma_don_giat)
+        try:
+            vi_tri = self.ds_nhan.index(ma_don_giat)
+        except ValueError:
+            return False
         self.ds_nhan.pop(vi_tri)
         self._lich_su.push(("huy", ma_don_giat, vi_tri))
-
+        self._lam_lai = ArrayStack()
+        return True
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã đơn giặt.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
-        # HOAN_THIEN
-        pass
+        if self._lich_su.is_empty():
+            return None
+        thao_tac = self._lich_su.pop()
+        self._lam_lai.push(thao_tac)
+        if thao_tac[0] == "dat":
+            self.ds_nhan.pop()
+            return thao_tac[1]
+        elif thao_tac[0] == "huy":
+            self.ds_nhan.insert(thao_tac[2], thao_tac[1])
+            return thao_tac[1]
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_nhan (không gọi dat_nhan, huy_nhan),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã đơn giặt. _lam_lai rỗng thì trả None."""
-        # HOAN_THIEN
-        pass
+        if self._lam_lai.is_empty():
+            return None
+        thao_tac = self._lam_lai.pop()
+        if thao_tac[0] == "dat":
+            self.ds_nhan.append(thao_tac[1])
+        elif thao_tac[0] == "huy":
+            self.ds_nhan.pop(thao_tac[2])
+        self._lich_su.push(thao_tac)
+        return thao_tac[1]
