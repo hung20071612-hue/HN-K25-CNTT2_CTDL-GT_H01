@@ -5,7 +5,7 @@
 - **Lớp:*CNTT2*
 - **Link repository:*https://github.com/hung20071612-hue/HN-K25-CNTT2_CTDL-GT_H01.git*
 - **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):*Gemini*
-- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:**
+- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:*https://share.gemini.google/pGdOuxY3568A*
 
 ## 4.6. Đơn giặt rời hàng chờ
 
